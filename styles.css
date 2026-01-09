@@ -87,7 +87,10 @@ i:active {
   transition: opacity 0.4s ease, visibility 0.3s ease;
   z-index: 1001;
   font-size: 0.9rem;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: calc(100% - 40px);
+  text-align: center;
+  word-wrap: break-word;
 }
 
 .toaster.show {
@@ -152,16 +155,19 @@ body {
   position: relative;
   padding: 1rem;
   text-align: center;
+  width: 100%;
+  overflow: hidden;
 }
 
 #typing-text {
-  font-size: 2.2rem; /* Larger font size */
+  font-size: clamp(1.2rem, 5vw, 2.2rem); /* Responsive font size */
   font-weight: 600; /* Bolder */
   color: var(--secondary-accent);
   white-space: nowrap;
   overflow: hidden;
   display: inline-block;
   vertical-align: middle;
+  max-width: 100%;
 }
 
 /* Navbar Styles */
@@ -254,6 +260,7 @@ section {
   margin-top: 5px;
   width: 100%;
   max-width: 1200px;
+  box-sizing: border-box;
 }
 
 /* Home Section */
@@ -266,24 +273,26 @@ section {
   align-items: center;
   justify-content: center;
   min-height: 80vh;
+  padding-left: 15px;
+  padding-right: 15px;
 }
 
 .home > span {
   font-family: "Segoe UI", Tahoma;
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 3vw, 1.2rem);
   padding-bottom: 10px;
   color: var(--secondary-text-color);
 }
 
 .home h1 {
-  font-size: 3.5rem; /* Larger font size */
+  font-size: clamp(1.8rem, 6vw, 3.5rem); /* Responsive font size */
   margin-bottom: 25px;
   color: var(--primary-accent);
 }
 
 .home > picture img {
-  width: 280px;
-  height: 280px;
+  width: clamp(180px, 40vw, 280px);
+  height: clamp(180px, 40vw, 280px);
   border-radius: 50%;
   margin-bottom: 30px;
   object-fit: cover;
@@ -293,9 +302,11 @@ section {
 
 .home > p {
   margin-top: 25px;
-  font-size: 1.2rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.2rem);
   line-height: 1.7;
   color: var(--secondary-text-color);
+  max-width: 100%;
+  padding: 0 10px;
 }
 
 .but {
@@ -367,7 +378,7 @@ section {
   color: var(--text-color);
   text-align: center;
   padding-bottom: 50px;
-  font-size: 3rem;
+  font-size: clamp(2rem, 6vw, 3rem);
 }
 
 .about h2 > span {
@@ -376,9 +387,9 @@ section {
 
 /* About Section - Card Layout with Flip Animation */
 .con {
-  width: 50%;
+  width: 90%;
+  max-width: 800px;
   margin: 0 auto;
-  max-width: auto;
   min-height: auto;
   display: flex;
   flex-direction: row;
@@ -390,11 +401,13 @@ section {
   box-shadow: 0 10px 30px var(--shadow-color-strong);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   perspective: 1000px;
+  box-sizing: border-box;
 }
 
 .ani {
   background: none;
-  width: 20%;
+  width: clamp(120px, 25%, 200px);
+  min-width: 120px;
   height: auto;
   border-radius: 15px;
   display: flex;
@@ -709,7 +722,8 @@ section {
 
 .cd1 {
   height: auto; /* Changed to auto for dynamic content */
-  width: 600px; /* Wider */
+  width: 100%;
+  max-width: 600px;
   background-color: var(--card-bg);
   border-radius: 30px; /* More rounded */
   box-shadow: 0 10px 30px var(--shadow-color-strong);
@@ -720,6 +734,7 @@ section {
   align-items: center;
   transition: 0.5s ease;
   padding: 25px;
+  box-sizing: border-box;
 }
 
 .cd1:hover {
@@ -804,6 +819,9 @@ section {
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
+  padding-left: 15px;
+  padding-right: 15px;
+  box-sizing: border-box;
 }
 
 .skill-tag {
@@ -827,7 +845,7 @@ section {
 
 @media screen and (max-width: 768px) {
   .skill-grid {
-    width: 50%;
+    width: 90%;
   }
 }
 
@@ -841,11 +859,17 @@ section {
   padding-top: 4rem;
   min-height: 500px; /* Give it a minimum height to prevent layout shifts */
   position: relative; /* For skeleton loader positioning */
+  width: 100%;
+  padding-left: 15px;
+  padding-right: 15px;
+  box-sizing: border-box;
 }
 
 .us {
   height: 320px; /* Taller */
-  width: 280px; /* Wider */
+  width: 100%;
+  max-width: 280px;
+  min-width: 240px;
   border-radius: 25px; /* More rounded */
   background-color: var(--card-bg);
   transition: 0.6s ease;
@@ -853,6 +877,7 @@ section {
   box-shadow: 0 8px 20px var(--shadow-color);
   display: flex; /* Flex container for internal alignment */
   flex-direction: column;
+  flex: 0 1 280px;
 }
 
 .us:hover {
@@ -1218,11 +1243,17 @@ textarea:focus,
   gap: 3.5rem;
   justify-content: center;
   padding-bottom: 7rem;
+  width: 100%;
+  padding-left: 15px;
+  padding-right: 15px;
+  box-sizing: border-box;
 }
 
 .sos {
   height: 220px; /* Taller */
-  width: 300px; /* Wider */
+  width: 100%;
+  max-width: 300px;
+  min-width: 240px;
   background-color: var(--card-bg);
   border-radius: 15px;
   display: flex;
@@ -1232,6 +1263,8 @@ textarea:focus,
   text-align: center;
   transition: 0.5s ease;
   box-shadow: 0 8px 20px var(--shadow-color);
+  flex: 0 1 300px;
+  box-sizing: border-box;
 }
 
 .sos:hover {
@@ -1357,26 +1390,28 @@ footer {
   background-color: var(--bg-color);
   color: var(--text-color);
   padding: 20px;
+  box-sizing: border-box;
 }
 
 .error-404 h1 {
-  font-size: 8rem;
+  font-size: clamp(4rem, 15vw, 8rem);
   color: var(--primary-accent);
   margin-bottom: 1rem;
   animation: bounce 2s infinite;
 }
 
 .error-404 h2 {
-  font-size: 2.5rem;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
   margin-bottom: 1.5rem;
   color: var(--secondary-text-color);
 }
 
 .error-404 p {
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 3vw, 1.2rem);
   margin-bottom: 2.5rem;
   line-height: 1.6;
-  max-width: 600px;
+  max-width: 90%;
+  width: 600px;
 }
 
 .error-404 a.home-link {
@@ -1385,7 +1420,7 @@ footer {
   padding: 15px 30px;
   border-radius: 8px;
   text-decoration: none;
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
   font-weight: bold;
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
@@ -1413,18 +1448,12 @@ footer {
 
 /* Responsive Adjustments */
 @media screen and (max-width: 900px) {
-  .home h1 {
-    font-size: 2.8rem;
-  }
-  #typing-text {
-    font-size: 1.8rem;
-  }
   .cd1 {
-    width: 480px;
+    max-width: 480px;
     gap: 2.5rem;
   }
   .box {
-    width: 280px;
+    max-width: 280px;
     height: 260px;
   }
   .hidden-text i {
@@ -1463,15 +1492,6 @@ footer {
   section {
     padding: 60px 15px;
   }
-  .home h1 {
-    font-size: 2.2rem;
-  }
-  #typing-text {
-    font-size: 1.5rem;
-  }
-  .home > p {
-    font-size: 1.05rem;
-  }
   .but {
     gap: 1.5rem;
   }
@@ -1479,25 +1499,21 @@ footer {
     padding: 12px 25px;
     font-size: 0.95rem;
   }
-  .about h2,
-  .exp h2,
-  .testimonial h2,
-  .Contact-me h2 {
-    font-size: 2.5rem;
-    padding-bottom: 35px;
-  }
   .con {
-    min-height: 350px;
-    padding-bottom: 40px;
+    flex-direction: column;
+    min-height: auto;
+    padding: 25px 20px;
+    gap: 25px;
   }
   .ani {
-    width: 320px;
-    height: 380px;
+    width: 60%;
+    max-width: 200px;
+    height: auto;
   }
   .ani > picture img {
-    width: 280px;
-    height: 330px;
-    padding-top: 50px;
+    width: 100%;
+    height: auto;
+    padding-top: 0;
   }
   .projects {
     flex-direction: column;
@@ -1506,19 +1522,12 @@ footer {
   }
   .box {
     flex-basis: 100%;
-    /*  width: 280px;
-  height: auto; 
-  padding-bottom: 20px; /* Add padding for content */
+    max-width: 300px;
   }
   .hidden-text {
-    position: relative; /* Make it flow with content */
-    top: 0; /* Always visible */
-    background-color: rgba(
-      44,
-      44,
-      108,
-      0.9
-    ); /* Semi-transparent background */
+    position: relative;
+    top: 0;
+    background-color: rgba(44, 44, 108, 0.9);
     padding: 15px;
     height: auto;
   }
@@ -1526,6 +1535,7 @@ footer {
     font-size: 1.05rem;
     padding: 0 15px;
     margin-bottom: 35px;
+    text-align: center;
   }
   .graph > a {
     padding: 12px 25px;
@@ -1537,7 +1547,7 @@ footer {
   }
   .cd1 {
     height: auto;
-    width: 320px;
+    max-width: 320px;
     box-shadow: none;
     gap: 1.5rem;
     flex-direction: column;
@@ -1558,8 +1568,9 @@ footer {
     align-items: center;
   }
   .us {
-    height: 300px;
-    width: 260px;
+    height: auto;
+    min-height: 300px;
+    max-width: 280px;
   }
   .tt > picture img {
     height: 130px;
@@ -1594,13 +1605,13 @@ footer {
     font-size: 1.05rem;
   }
   .handle {
-    flex-direction: column;
-    align-items: center;
-    gap: 2.5rem;
+    gap: 2rem;
   }
   .sos {
-    height: 200px;
-    width: 280px;
+    height: auto;
+    min-height: 180px;
+    max-width: 280px;
+    padding: 20px;
   }
   .sos > i {
     font-size: 3rem !important;
@@ -1630,29 +1641,15 @@ footer {
     font-size: 1rem;
   }
   .skill-grid {
-    grid-template-columns: 1fr; /* Single column on small screens */
+    grid-template-columns: 1fr;
+    width: 90%;
+    max-width: 350px;
   }
 }
 
 @media screen and (max-width: 480px) {
   section {
     padding: 40px 10px;
-  }
-  .home h1 {
-    font-size: 1.8rem;
-    margin-bottom: 15px;
-  }
-  #typing-text {
-    font-size: 1.2rem;
-  }
-  .home > p {
-    font-size: 0.9rem;
-    margin-top: 15px;
-  }
-  .home > picture img {
-    width: 200px;
-    height: 200px;
-    margin-bottom: 20px;
   }
   .but {
     flex-direction: column;
@@ -1666,25 +1663,18 @@ footer {
     padding: 10px 20px;
     font-size: 0.9rem;
   }
-  .about h2,
-  .exp h2,
-  .testimonial h2,
-  .Contact-me h2 {
-    font-size: 2rem;
-    padding-bottom: 25px;
+  .con {
+    width: 95%;
+    padding: 20px 15px;
   }
   .ani {
-    width: 250px;
-    height: 280px;
-  }
-  .ani > picture img {
-    width: 220px;
-    height: 250px;
-    padding-top: 30px;
+    width: 70%;
+    max-width: 180px;
   }
   .box {
-    width: 260px;
-    height: 240px;
+    max-width: 280px;
+    height: auto;
+    min-height: 240px;
   }
   .graph > p {
     font-size: 0.9rem;
@@ -1693,15 +1683,15 @@ footer {
     line-height: 1.7;
   }
   .cd1 {
-    width: 280px;
+    max-width: 280px;
     padding: 20px 15px;
   }
   .projects-container {
     gap: 2rem;
   }
   .us {
-    width: 240px;
-    height: 280px;
+    max-width: 260px;
+    min-height: 280px;
   }
   .tt > picture img {
     height: 110px;
@@ -1735,8 +1725,8 @@ footer {
     max-width: 100%;
   }
   .sos {
-    width: 260px;
-    height: 180px;
+    max-width: 260px;
+    min-height: 160px;
   }
   .sos > i {
     font-size: 2.5rem !important;
@@ -1797,37 +1787,27 @@ footer {
 
 /* Extra small devices (phones, 360px and down) */
 @media screen and (max-width: 360px) {
-  .home h1 {
-    font-size: 1.6rem;
-  }
-  #typing-text {
-    font-size: 1rem;
-  }
-  .home > picture img {
-    width: 180px;
-    height: 180px;
+  .con {
+    width: 98%;
+    padding: 15px 10px;
   }
   .ani {
-    width: 220px;
-    height: 250px;
-  }
-  .ani > picture img {
-    width: 200px;
-    height: 220px;
+    width: 75%;
+    max-width: 160px;
   }
   .box {
-    width: 240px;
-    height: 220px;
+    max-width: 240px;
+    min-height: 220px;
   }
   .us {
-    width: 220px;
-    height: 260px;
+    max-width: 220px;
+    min-height: 260px;
   }
   .tt > picture img {
     height: 100px;
   }
   .sos {
-    width: 240px;
+    max-width: 240px;
   }
   .navbar {
     gap: 0.3rem;
@@ -1836,5 +1816,97 @@ footer {
   .navbar .nav-item {
     width: 36px;
     height: 36px;
+  }
+  .cd1 {
+    max-width: 260px;
+  }
+}
+
+/* Large desktop/high-res displays */
+@media screen and (min-width: 1400px) {
+  section {
+    max-width: 1400px;
+  }
+  .skill-grid {
+    max-width: 1100px;
+  }
+  .projects-container {
+    max-width: 1200px;
+  }
+}
+
+/* Touch device and hover enhancements */
+@media (hover: none) and (pointer: coarse) {
+  .navbar .nav-item {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .theme-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .scroll-to-top {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .but > a {
+    min-height: 44px;
+  }
+  .ton .Demo,
+  .ton .git {
+    min-height: 44px;
+  }
+  .sub {
+    min-height: 44px;
+  }
+}
+
+/* Safe area insets for modern devices with notches */
+@supports (padding: max(0px)) {
+  .navbar {
+    bottom: max(15px, env(safe-area-inset-bottom));
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .toaster {
+    bottom: max(80px, calc(60px + env(safe-area-inset-bottom)));
+  }
+  .scroll-to-top {
+    bottom: max(90px, calc(70px + env(safe-area-inset-bottom)));
+    right: max(20px, env(safe-area-inset-right));
+  }
+  .theme-toggle {
+    top: max(20px, env(safe-area-inset-top));
+    right: max(20px, env(safe-area-inset-right));
+  }
+  section {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+  footer {
+    padding-bottom: max(50px, calc(30px + env(safe-area-inset-bottom)));
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+}
+
+/* Landscape orientation adjustments */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .home {
+    min-height: auto;
+    padding-top: 3rem;
+    padding-bottom: 80px;
+  }
+  .navbar {
+    bottom: 10px;
+    padding: 6px;
+  }
+  .navbar .nav-item {
+    width: 36px;
+    height: 36px;
+  }
+  section {
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
 }
